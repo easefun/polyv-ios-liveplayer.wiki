@@ -1,4 +1,4 @@
-## 更新历史
+## 版本历史
 
 ### [polyv-ios-liveplayer v2.1.1](https://github.com/easefun/polyv-ios-liveplayer/releases/tag/v2.1.1)
 
