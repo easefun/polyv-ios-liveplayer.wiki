@@ -15,7 +15,7 @@
 |          | Framework                                | CocoaPods版本                      | 下载                                       | 更多版本 |
 | :------- | ----------------------------- | ------------------------------------ | ---------------------------------------- | ---- |
 | 直播接口     | PLVLiveAPI.framework                     | pod 'PolyvLiveAPI', '~> 0.1.0'   | [v0.1.2](http://repo.polyv.net/ios/download/liveAPI/0.1.2/PLVLiveAPI.framework.zip) |      |
-| Socket接口 | PLVChatManager.framework、SocketIO.framework | pod 'PolyvSocketAPI', '~> 0.2.0' | [v0.2.1](http://repo.polyv.net/iosftp://183.61.83.211/download/socketAPI/0.2.1/PLVChatManager.framework.zip) |      |
+| Socket接口 | PLVChatManager.framework、SocketIO.framework | pod 'PolyvSocketAPI', '~> 0.2.0' | [v0.2.1](http://repo.polyv.net/ios/download/socketAPI/0.2.1/PLVChatManager.framework.zip) |      |
 | 直播播放器    | IJKMediaFramework.framework              | pod 'PolyvIJKPlayer', '~> 0.0.3' | [ff3.3-ijk0.8.0-plv02-171212](http://repo.polyv.net/ios/download/ijkplayer/vod/ff3.3-ijk0.8.0-plv02-171212/IJKMediaFramework.framework-fat.zip) |      |
 
 ```
