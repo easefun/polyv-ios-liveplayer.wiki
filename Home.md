@@ -2,7 +2,11 @@
 
 - 支持最低系统版本：iOS 8.0
 
-- 建议使用 CocoaPods 方式集成
+- 建议使用 CocoaPods 方式集成。当前项目中不包含pod依赖库源文件，下载后需要执行`pod install` 或 `pod update` 下载
+
+    ```
+    执行 `pod install` 无法下载时，使用`pod update`命令，该命令会先更新本地pods库。完整可运行项目之后会提供下载连接直接下载运行。
+    ```
 
 - 使用聊天室功能需要在 AppDeleagte 中配置 AppId 和 AppSecrect 参数
 
