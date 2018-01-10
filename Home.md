@@ -2,18 +2,44 @@
 
 - 支持最低系统版本：iOS 8.0
 
-- 建议使用 CocoaPods 方式集成。当前项目中不包含pod依赖库源文件，下载后需要执行`pod install` 或 `pod update` 下载
-
-    ```
-    执行 `pod install` 无法下载时，使用`pod update`命令，该命令会先更新本地pods库。完整可运行项目之后会提供下载连接直接下载运行。
-    ```
-
 - 使用聊天室功能需要在 AppDeleagte 中配置 AppId 和 AppSecrect 参数
 
     ```
     AppId 和 AppSecrect 可以在保利威视后台获取，http://my.polyv.net/v2/login  
     ```
     ​
+- 建议使用 CocoaPods 方式集成。当前项目中不包含pod依赖库源文件，下载后需要执行`pod install` 或 `pod update` 下载
+
+    ```
+    执行 `pod install` 无法下载时，使用`pod update`命令，该命令会先更新本地pods库。完整可运行项目之后会提供下载连接直接下载运行。
+    ```
+
+- 使用 cocoaPods 方式集成时，需要在 podfile 后添加以下内容再执行 `pod install`（`pod update`）
+  ```ruby
+  platform :ios, "8.0"
+
+  use_frameworks!
+
+  target 'IJKLivePlayer' do
+    pod 'PolyvLiveAPI', '~> 0.1.0'      # Polyv live api.
+    pod 'PolyvSocketAPI', '~> 0.3.0'    # Polyv socket.io api.
+    pod 'PolyvIJKPlayer', '~> 0.0.3'    # Polyv ijkPlayer.
+  end
+
+  # 以下设置 Pods 子 Target 的 Swift 版本为 4.0
+  post_install do |installer|
+    installer.pods_project.targets.each do |target|
+        target.build_configurations.each do |configuration|
+            configuration.build_settings['SWIFT_VERSION'] = "4.0"
+        end
+    end
+  end
+  ```
+
+  若不添加，也可以在执行完 `pod install` 后手动设置 Starscream 库的 swift 版本为 4.0，操作如下：
+
+  进入 Project(Pods) -> Target(Starscream) -> Build settings -> Swift Language Version，设置为 "Swift 4.0"
+
 ## （二）版本信息
 
 |          | Framework                                | CocoaPods版本                      | 下载                                       | 更多版本 |
