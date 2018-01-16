@@ -5,20 +5,18 @@
 - 使用聊天室等功能需要配置 appId 及 appSecrect
 
     ```
-    AppId 和 AppSecrect 可以在保利威视后台获取，http://my.polyv.net/v2/login
+    appId 和 appSecrect 可以在保利威视后台获取，http://my.polyv.net/v2/login
     ```
-- 建议使用 CocoaPods 方式集成。当前项目中不包含pod依赖库源文件，下载后需要执行`pod update` 或 `pod install` 安装
+- 下载后需要执行`pod update` 或 `pod install` 安装 pod 依赖库源文件
 
     ```
     执行 `pod install` 无法下载时，使用`pod update`命令，该命令会先更新本地pods库。
     ```
-    ​
 
 
-## （二）SDK及Framework版本
+## （二）SDK 及 Framework 版本
 
 当前SDK版本：`v2.2.0-beta2`
-
 
 |           |                  直播播放器                   |                  直播相关接口                  |              Socket.IO相关接口               |
 | :-------: | :--------------------------------------: | :--------------------------------------: | :--------------------------------------: |
@@ -46,8 +44,6 @@ i386、x86_64、armv7、arm64 架构CUP，可在虚拟机和真机上调试运�
 保利威视 SocketIO 封装对象接口，用于聊天室、连麦、云课堂、互动课堂消息接收、发送等.
 
 
-
-
 ## （三）文件结构
 
 ```
@@ -71,7 +67,6 @@ IJKLivePlayer
         | -- AppDelegate.h
         .
 ```
-
 
 
 ## （四）集成与配置
@@ -107,10 +102,7 @@ end
 
   执行 `pod update`  或  `pod install` 命令，首次执行或更新失败时使用 `pod update` ，此命令会更新本地的CocoaPods库。
 
-
 - Done! 运行你工程的 workspace
-
-
 
 备注
 
@@ -154,8 +146,6 @@ end
   - 设置 `Build Settings` -> `Always Embed Swift Standard Libraries` 为 `YES`
   - 编译、运行成功 PLVSocektIO 初始化接口即可
 
-
-
 #### 4.3 其他配置
 
 - 配置状态栏属性
@@ -163,7 +153,7 @@ end
   在 info.plist 文件中添加 `View controller-based status bar appearance` ，属性 `bool` 值 `NO`，否则在全屏时状态栏不会显示。
 
 **完成以上操作后在真机和虚拟机下分别编译检查是否通过**
-​    
+​
 
 ## （五）其他
 
@@ -191,4 +181,3 @@ end
 ### 5.3 开启/关闭视频硬解码
 
 视频硬解码需要最低 iOS8.0 系统支持。默认在 `PLVLivePlayerController.m` 中初始化开启设备的硬解码，如不使用可以关闭（不建议，占用较多的cpu资源）
-
