@@ -11,7 +11,7 @@
 ```
 ① Podfile 中添加 `use_frameworks!` 会使pods生成的静态库由.a方式变成.framework，所以在导入库头文件时也可能需要改变下，使用`#import <xxxxxx/xxxxxxx.h>` 这个方式导入pods库头文件，如 `#import <PLVLiveAPI/PLVLiveAPI.h>`
 
-② 如果其他原因不想使用 `use_frameworks!` ，则可以手动下载 PolyvSocketAPI 库，具体下载及配置参看[Wiki](https://github.com/easefun/polyv-ios-liveplayer/wiki) 集成与配置 -> 手动集成Framework
+② 如果其他原因不想使用 `use_frameworks!` ，则可以手动下载 PolyvSocketAPI 库，具体下载及配置参看Wiki首页 -> 集成与配置 -> 手动集成Framework
 ```
 
 3. 运行demo，登录时报"解析加密内容失败"错误信息
