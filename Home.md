@@ -22,10 +22,10 @@
 | :-------: | :--------------------------------------: | :--------------------------------------: | :--------------------------------------: |
 | Framework |       IJKMediaFramework.framework        |           PLVLiveAPI.framework           |          PLVSocketAPI.framework          |
 | CocoaPods |    `pod 'PolyvIJKPlayer', '~> 0.0.3'`    |     `pod 'PolyvLiveAPI', '~> 0.1.3'`     |    `pod 'PolyvSocketAPI', '~> 0.3.0'`    |
-|    下载     | [ff3.3-ijk0.8.0-plv02-171212](http://repo.polyv.net/ios/download/ijkplayer/vod/ff3.3-ijk0.8.0-plv02-171212/IJKMediaFramework.framework-fat.zip) | [v0.1.3](http://repo.polyv.net/ios/download/liveAPI/0.1.3/PLVLiveAPI.framework.zip) | [v0.3.0](http://repo.polyv.net/ios/download/socketAPI/0.3.0/PLVSocketAPI.framework-full.zip) |
+|    下载     | [ff3.3-ijk0.8.0-plv02-171212](http://repo.polyv.net/ios/download/ijkplayer/vod/ff3.3-ijk0.8.0-plv02-171212/IJKMediaFramework.framework-fat.zip) | [v0.1.4](http://repo.polyv.net/ios/download/liveAPI/0.1.4/PLVLiveAPI.framework.zip) | [v0.3.0](http://repo.polyv.net/ios/download/socketAPI/0.3.0/PLVSocketAPI.framework-full.zip) |
 |  第三方依赖库   |                    无                     |                    无                     | SocketIO.framework、Starscream.framework  |
 |    备注     |                                          |                                          | Pods安装时需要在Podfile中添加 ` use_frameworks!`  |
-|   更多版本    | [ff3.2-ijk0.7.6-20170203-001](http://repo.polyv.net/ios/download/ijkplayer/vod/ff3.2-ijk0.7.6-20170203-001/IJKMediaFramework.framework-fat.zip) | [v0.1.2](http://repo.polyv.net/ios/download/liveAPI/0.1.2/PLVLiveAPI.framework.zip) | [v0.2.1](http://repo.polyv.net/ios/download/socketAPI/0.2.1/PLVChatManager.framework.zip) |
+|   更多版本    | [ff3.2-ijk0.7.6-20170203-001](http://repo.polyv.net/ios/download/ijkplayer/vod/ff3.2-ijk0.7.6-20170203-001/IJKMediaFramework.framework-fat.zip) | [v0.1.2](http://repo.polyv.net/ios/download/liveAPI/0.1.2/PLVLiveAPI.framework.zip)、[v0.1.3](http://repo.polyv.net/ios/download/liveAPI/0.1.3/PLVLiveAPI.framework.zip) | [v0.2.1](http://repo.polyv.net/ios/download/socketAPI/0.2.1/PLVChatManager.framework.zip) |
 
 #### IJKMediaFramework.framework
 
