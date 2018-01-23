@@ -122,7 +122,6 @@ end
 
 ```
  #     Select your Application's target.
- #     Build Phases -> Target Dependencies -> Select IJKMediaFramework
  #     Build Phases -> Link Binary with Libraries -> Add:
  #         AudioToolbox.framework
  #         AVFoundation.framework
