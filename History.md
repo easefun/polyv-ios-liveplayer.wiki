@@ -1,5 +1,24 @@
 # 版本历史
 
+## [polyv-ios-liveplayer v2.2.0-beta2](https://github.com/easefun/polyv-ios-liveplayer/releases/tag/v2.2.0-beta2)
+
+### 新增
+- 新增咨询提问功能
+- 新增在线列表功能
+
+### 更新
+- 提供CocoaPods集成方式集成API及Socket相关接口
+
+Pods库版本：
+
+```ruby
+  pod 'PolyvIJKPlayer', '~> 0.0.3'    # Polyv ijkPlayer.
+  pod 'PolyvLiveAPI', '~> 0.1.3'      # Polyv live api.
+  pod 'PolyvSocketAPI', '~> 0.3.0'    # Polyv socket.io api.
+```
+
+完整可运行Pods项目：[v2.2.0-beta2](http://repo.polyv.net/ios/download/livesdk-demo/2.2.0-beat2/polyv-ios-liveplayer.zip)
+
 ## [polyv-ios-liveplayer v2.1.2](https://github.com/easefun/polyv-ios-liveplayer/releases/tag/v2.1.2)
 
 ### 问题修复
