@@ -17,7 +17,15 @@ Pods库版本：
   pod 'PolyvSocketAPI', '~> 0.3.0'    # Polyv socket.io api.
 ```
 
-完整可运行Pods项目：[v2.2.0-beta2](http://repo.polyv.net/ios/download/livesdk-demo/2.2.0-beat2/polyv-ios-liveplayer.zip)
+#### My Build Environment
+    macOS 10.13.2
+    Xcode 9.2
+
+#### 完整可运行代码
+   
+  Pods项目：[v2.2.0-beta2](http://repo.polyv.net/ios/download/livesdk-demo/2.2.0-beat2/polyv-ios-liveplayer.zip)
+  
+  非Pods项目：[v2.2.0-beta2 withoutPods](http://repo.polyv.net/ios/download/livesdk-demo/2.2.0-beat2/polyv-ios-live-withoutPods.zip)
 
 ## [polyv-ios-liveplayer v2.1.2](https://github.com/easefun/polyv-ios-liveplayer/releases/tag/v2.1.2)
 
