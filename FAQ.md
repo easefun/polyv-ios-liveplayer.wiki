@@ -33,4 +33,20 @@
 ```
 手动配置PolyvSocketAPI库话检查是否配置有误
 ```
-​   
+
+6. libcrypto 库冲突问题
+
+使用其他第三方SDK如支付宝支付后和保利威视SDK产生了冲突，可以使用以下方案解决
+
+​   ![q_001](https://github.com/easefun/polyv-ios-liveplayer/wiki/images/q_001.png)
+
+解决方案
+
+   ![a_001](https://github.com/easefun/polyv-ios-liveplayer/wiki/images/a_001.png)
+
+```
+即在Other Linker Flags 中添加 `-force_load`
+// 将支付宝中 libcrpto.a 直接拖进来框里（自动生成路径）
+// 拖 IJKMediaFramework.framework 进框里面，然后手动添加  /IJKMediaFramework 这个路径
+如："$(SRCROOT)/Frameworks/IJKMediaFramework.framework/IJKMediaFramework"
+```
