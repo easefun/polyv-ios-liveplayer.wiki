@@ -14,24 +14,21 @@
 ② 如果其他原因不想使用 `use_frameworks!` ，则可以手动下载 PolyvSocketAPI 库，具体下载及配置参看Wiki首页 -> 集成与配置 -> 手动集成Framework
 ```
 
-3. 运行demo，登录时报"解析加密内容失败"错误信息
+3. 编译出错：编译错误信息和IJKMediaFramework相关
 
 ```
-需要在工程 build setting 的 Other Link Flags 中配置添加 `-ObjC` 标识
+手动导入该库时，同时检查是否添加所需系统依赖库
 ```
 
-4. 工程中 `IJKMediaFramework.framework` 不可用
+4. 运行出错：手动导入 Framework 库出现  "Image not found" 问题
 
-  打开 IJKLivePlayer.xcworkspace (注意：不是 IJKLivePlayer 工程文件)，发现工程中 `IJKMediaFramework.framework` 为红色，直接运行会报`PLVLivePlayerController.h:9:9: 'IJKMediaFramework/IJKMediaFramework.h' file not found`，
+  检查 SocketIO.framework 及 Starscream.framework 是否配置正确（使用Pods方式不会出现此问题），clean下工程后重新编译。
 
-```
-重新添加 `IJKMediaFramework.framework` 库
-```
-​
-5. 编译或运行出错，出错内容含有 "SocketIO.framework" 字符串
+
+5. 编译或运行出错，出错内容含有 "Starscream" 或 “SocketIO” 字符串
 
 ```
-手动配置PolyvSocketAPI库话检查是否配置有误
+建议使用 pods 方式引用 PolyvSocketAPI.framework。如手动配置尽量保证Xcode 在9.0之上，支持 Swift4.0
 ```
 
 6. libcrypto 库冲突问题
