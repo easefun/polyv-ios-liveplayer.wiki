@@ -1,4 +1,4 @@
-## （一）概述 
+## 一 概述 
 
 - 支持最低系统版本：iOS 8.0
 
@@ -14,18 +14,17 @@
     ```
 
 
-## （二）SDK 及 Framework 版本
+## 二 SDK 及 Framework 版本
 
-当前SDK版本：`v2.2.0`
+当前 SDK 为版本：`v2.3.0` ，下表为依赖库：
 
-|           |                  直播播放器                   |                  直播相关接口                  |              Socket.IO相关接口               |
-| :-------: | :--------------------------------------: | :--------------------------------------: | :--------------------------------------: |
-| Framework |       IJKMediaFramework.framework        |           PLVLiveAPI.framework           |          PLVSocketAPI.framework          |
-| CocoaPods |    `pod 'PolyvIJKPlayer', '~> 0.0.3'`    |     `pod 'PolyvLiveAPI', '~> 0.1.3'`     |    `pod 'PolyvSocketAPI', '~> 0.3.0'`    |
-|    下载     | [ff3.3-ijk0.8.0-plv02-171212](http://repo.polyv.net/ios/download/ijkplayer/vod/ff3.3-ijk0.8.0-plv02-171212/IJKMediaFramework.framework-fat.zip) | [v0.1.4](http://repo.polyv.net/ios/download/liveAPI/0.1.4/PLVLiveAPI.framework.zip) | [v0.3.0](http://repo.polyv.net/ios/download/socketAPI/0.3.0/PLVSocketAPI.framework-full.zip) |
-|  第三方依赖库   |                    无                     |                    无                     | SocketIO.framework、Starscream.framework  |
-|    备注     |                                          |                                          | Pods安装时需要在Podfile中添加 ` use_frameworks!`  |
-|   更多版本    | [ff3.2-ijk0.7.6-20170203-001](http://repo.polyv.net/ios/download/ijkplayer/vod/ff3.2-ijk0.7.6-20170203-001/IJKMediaFramework.framework-fat.zip) | [v0.1.2](http://repo.polyv.net/ios/download/liveAPI/0.1.2/PLVLiveAPI.framework.zip)、[v0.1.3](http://repo.polyv.net/ios/download/liveAPI/0.1.3/PLVLiveAPI.framework.zip) | [v0.2.1](http://repo.polyv.net/ios/download/socketAPI/0.2.1/PLVChatManager.framework.zip) |
+|  Framework   |                 IJKMediaFramework.framework                  |                     PLVLiveAPI.framework                     |                    PLVSocketAPI.framework                    |
+| :----------: | :----------------------------------------------------------: | :----------------------------------------------------------: | :----------------------------------------------------------: |
+|     功能     |                          直播播放器                          |                         直播相关接口                         |                  Socket.IO 相关接口(聊天室)                  |
+|  CocoaPods   |              `pod 'PolyvIJKPlayer', '~> 0.1.0'`              |               `pod 'PolyvLiveAPI', '~> 0.3.0'`               |              `pod 'PolyvSocketAPI', '~> 0.3.0'`              |
+|   最新版本   | [0.8.4+20180126](http://repo.polyv.net/ios/download/ijkplayer/vod/ff3.3-ijk0.8.4-plv01-180126/IJKMediaFramework_0.8.4+20180126.zip) |  [Release](https://github.com/polyv/PolyvLiveAPI/releases)   | [v0.3.0](http://repo.polyv.net/ios/download/socketAPI/0.3.0/PLVSocketAPI.framework-full.zip) |
+| 第三方依赖库 |                              无                              |                              无                              |           SocketIO.framework、Starscream.framework           |
+|     备注     |                                                              | [相关文档](https://github.com/polyv/PolyvLiveAPI/blob/master/README.md) |          Podfile 中配置需要添加 ` use_frameworks!`           |
 
 #### IJKMediaFramework.framework
 
@@ -37,14 +36,14 @@ i386、x86_64、armv7、arm64 架构CUP，可在虚拟机和真机上调试运�
 
 #### PLVLiveAPI.framework
 
-保利威视 iOS 直播观看、聊天室相关接口.
+保利威视 iOS 直播观看、推流、聊天室相关接口
 
 #### PLVSocketAPI.framework
 
-保利威视 SocketIO 封装对象接口，用于聊天室、连麦、云课堂、互动课堂消息接收、发送等.
+保利威视 SocketIO 封装对象接口，用于聊天室、连麦、云课堂、互动课堂消息接收、发送等。
 
 
-## （三）文件结构
+## 三 文件结构
 
 ```
 IJKLivePlayer
@@ -69,7 +68,7 @@ IJKLivePlayer
 ```
 
 
-## （四）集成与配置
+## 四 集成与配置
 
 #### 4.1 通过 CocoaPods 集成 Framework（建议）
 
@@ -81,10 +80,10 @@ use_frameworks!
 
 target 'Your App' do    
     pod 'Masonry', '~> 1.1'				# 备注①
-    pod 'MBProgressHUD', '~> 1.0.0'
+    pod 'MBProgressHUD', '~> 1.1.0'
     
-    pod 'PolyvIJKPlayer', '~> 0.0.3'    # Polyv ijkPlayer.
-    pod 'PolyvLiveAPI', '~> 0.1.3'      # Polyv live api.
+    pod 'PolyvIJKPlayer', '~> 0.1.0'    # Polyv ijkPlayer.
+    pod 'PolyvLiveAPI', '~> 0.3.0'      # Polyv live api.
     pod 'PolyvSocketAPI', '~> 0.3.0'    # Polyv socket.io api.
 end
 
@@ -152,15 +151,46 @@ end
   在 info.plist 文件中添加 `View controller-based status bar appearance` ，属性 `bool` 值 `NO`，否则在全屏时状态栏不会显示。
 
 **完成以上操作后在真机和虚拟机下分别编译检查是否通过**
-​
 
-## （五）其他
+## 五 示例代码
 
-### 5.1 关闭iOS 10 下控制台输出的系统调试信息
+初始化播放器
+
+```objective-c
+- (void)initPlayer {
+    self.livePlayer = [[PLVLivePlayerController alloc] initWithChannel:self.channel displayView:self.displayView];
+    [self configCallBackBlock];
+    [self configObservers];
+    
+    __weak typeof(self)weakSelf = self;
+    [PLVLiveAPI getStreamStatusWithChannelId:self.channelId stream:self.stream completion:^(PLVLiveStreamState streamState, NSString *mode) {
+        if (streamState == PLVLiveStreamStateNoStream) {
+            [weakSelf.livePlayer playWithCover];
+        }else {
+            [weakSelf.livePlayer play];
+        }
+    } failure:^(PLVLiveErrorCode errorCode, NSString *description) {
+        [weakSelf.livePlayer play];
+    }];
+}
+```
+
+配置后台统计参数
+
+```objective-c
+// 配置统计后台参数：用户Id、用户昵称、自定义参数4、自定义参数5
+[PLVLiveConfig setViewLogParam:@"test id" param2:@"test nick" param4:nil param5:nil];
+```
+
+*其他示例代码待补充，可参考 demo中 `LivePlayerViewController` 实现文件。*
+
+## 六 其他
+
+### 6.1 关闭 iOS 10 控制台输出的系统调试信息
 
 选择工程 Target -> Edit Scheme -> Run -> Arguments 的Environment Variables 中添加 name `OS_ACTIVITY_MODE` value `disable` 之后点击 close 即可。
 
-### 5.2 程序日志中的版本信息
+### 6.2 程序日志中的版本信息
 
 ```
  ff3.2--ijk0.7.2-20161107--001
@@ -177,6 +207,10 @@ end
  ijk_version_info: k0.7.5
 ```
 
-### 5.3 开启/关闭视频硬解码
+### 6.3 开启/关闭视频硬解码
 
 视频硬解码需要最低 iOS8.0 系统支持。默认在 `PLVLivePlayerController.m` 中初始化开启设备的硬解码，如不使用可以关闭（不建议，占用较多的cpu资源）
+
+### 6.4 Socket.IO 库的使用  
+
+v2.1.1 版本及以下参考：[Socket.IO 库的使用](https://github.com/easefun/polyv-ios-liveplayer/wiki/socket.io)
