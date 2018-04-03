@@ -2,7 +2,7 @@
 
 - [常见问题](https://github.com/easefun/polyv-ios-liveplayer/wiki/FAQ)
 
-App扫码安装
+App扫码安装，密码：polyv
 
 ![POLYV 直播观看](https://www.pgyer.com/app/qrcode/Cibx)
 
