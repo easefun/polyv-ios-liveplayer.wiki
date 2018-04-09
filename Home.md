@@ -16,15 +16,16 @@
 
 ## 二 SDK 及 Framework 版本
 
-当前 SDK 为版本：`v2.3.0` ，下表为依赖库：
+当前 SDK 版本：`v2.3.1` ，依赖库信息如下：
 
-|  Framework   |                 IJKMediaFramework.framework                  |                     PLVLiveAPI.framework                     |                    PLVSocketAPI.framework                    |
+|  Framework   |                      IJKMediaFramework                       |                          PLVLiveAPI                          |                         PLVSocketAPI                         |
 | :----------: | :----------------------------------------------------------: | :----------------------------------------------------------: | :----------------------------------------------------------: |
 |     功能     |                          直播播放器                          |                         直播相关接口                         |                  Socket.IO 相关接口(聊天室)                  |
 |  CocoaPods   |              `pod 'PolyvIJKPlayer', '~> 0.1.0'`              |               `pod 'PolyvLiveAPI', '~> 0.3.0'`               |              `pod 'PolyvSocketAPI', '~> 0.3.0'`              |
-|   最新版本   | [0.8.4+20180126](http://repo.polyv.net/ios/download/ijkplayer/vod/ff3.3-ijk0.8.4-plv01-180126/IJKMediaFramework_0.8.4+20180126.zip) |  [Release](https://github.com/polyv/PolyvLiveAPI/releases)   | [v0.3.0](http://repo.polyv.net/ios/download/socketAPI/0.3.0/PLVSocketAPI.framework-full.zip) |
+|     文档     | [Readme](https://github.com/polyv/polyv-ijkplayer-framework/blob/master/README.md) | [Readme](https://github.com/polyv/PolyvLiveAPI/blob/master/README.md) | [Readme](https://github.com/polyv/PolyvSocketAPI/blob/master/README.md) |
+|   发布版本   | [Release](https://github.com/polyv/polyv-ijkplayer-framework/releases) |  [Release](https://github.com/polyv/PolyvLiveAPI/releases)   | [Release](https://github.com/polyv/PolyvSocketAPI/releases)  |
 | 第三方依赖库 |                              无                              |                              无                              |           SocketIO.framework、Starscream.framework           |
-|     备注     |                                                              | [相关文档](https://github.com/polyv/PolyvLiveAPI/blob/master/README.md) |          Podfile 中配置需要添加 ` use_frameworks!`           |
+|     备注     |                                                              |                                                              |          Podfile 配置中需要添加 ` use_frameworks!`           |
 
 #### IJKMediaFramework.framework
 
