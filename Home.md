@@ -2,7 +2,7 @@
 
 ​	Polyv iOS 直播观看 SDK 主要包含：播放器部分、接口部分和演示 demo 部分。
 
-#### 1.1 版本信息
+### 1.1 版本信息
 
 ```
 livePlayerSDK ~ 2.4.0
@@ -11,7 +11,7 @@ PolyvLiveAPI ~ 0.4.1
 PolyvSocketAPI ~ 0.4.1
 ```
 
-#### 1.2 主要功能点
+### 1.2 主要功能点
 
 - 直播播放
 - 暖场播放（视频/图片）
@@ -23,7 +23,7 @@ PolyvSocketAPI ~ 0.4.1
 - 在线列表
 - 音视频连麦
 
-#### 1.3 文件结构
+### 1.3 文件结构
 
 ```
 ├── Podfile (Podfile 文件，配置第三方依赖)
@@ -63,16 +63,16 @@ PolyvSocketAPI ~ 0.4.1
 │       └── PLVUtils.m
 ```
 
-#### 1.4 系统要求
+### 1.4 系统要求
 
 - 支持最低系统版本：iOS 9.0
 
-#### 1.5 环境配置
+### 1.5 环境配置
 
 - 建议 Xcode 9.0 及以上
 - CocoaPods（未安装可参考官方说明：[CocoaPods guides](https://guides.cocoapods.org/using/getting-started.html#getting-started)）
 
-#### 1.6 快速开始
+### 1.6 快速开始
 
 - [首页](https://github.com/easefun/polyv-ios-liveplayer)下载 Clone or download -> Download ZIP （或版本处下载：[Release](https://github.com/easefun/polyv-ios-liveplayer/releases)）
 
@@ -86,7 +86,7 @@ PolyvSocketAPI ~ 0.4.1
 
   AppDelegate.m  `[PLVLiveConfig liveConfigWithAppId:appId appSecret:appSecret]; `  
 
-#### 1.7 常见问题
+### 1.7 常见问题
 
 ​	执行 `pod install` 失败，或在集成至项目期间的问题可以查看 [常见问题](https://github.com/easefun/polyv-ios-liveplayer/wiki/FAQ)
 
@@ -221,7 +221,7 @@ end
 
 ## 三 代码示例
 
-#### 3.1 初始化播放器
+### 3.1 初始化播放器
 
 ​	参看 LivePlayerViewController
 
@@ -265,7 +265,9 @@ end
 
 ## 四 其他
 
-### 4.1 关闭 iOS 10 控制台输出的系统调试信息
+### 4.1 关闭控制台系统日志
+
+​	部分系统下控制台信息会输出较多系统日志，可通过以下方式关闭：
 
 ​	选择工程 Target -> Edit Scheme -> Run -> Arguments 的Environment Variables，添加 name `OS_ACTIVITY_MODE` value `disable` 。
 
@@ -294,4 +296,4 @@ ijkplayer，或在控制台过滤关键字：version
 
 ### 4.4 Socket.IO 库的使用  
 
-v2.1.1 版本及以下参考：[Socket.IO 库的使用](https://github.com/easefun/polyv-ios-liveplayer/wiki/socket.io)
+​	v2.1.1 版本及以下参考：[Socket.IO 库的使用](https://github.com/easefun/polyv-ios-liveplayer/wiki/socket.io)
