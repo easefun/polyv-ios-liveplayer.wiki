@@ -1,45 +1,50 @@
 ## 常见问题
 
-1. 无法通过 CocoaPods 下载 `PolyvLiveAPI`、或 `PolyvSocketAPI`
+## 1. CocoaPods 相关 
 
-```
-如果使用 `pod install` 命令，可换成 `pod update` 命令，此命令会先更新本地的 pod 库。
-```
+1. 项目工程未使用 CocoaPods，如何集成？
 
-2. Podfile 中添加 `use_frameworks!` 该命令导致以前库找不到头文件
+   使用 CocoaPods 管理第三方库十分方便而且利于今后的依赖库版本升级，十分建议大家的项目支持 CocoaPods，安装及使用详见 [CocoaPods guides](https://guides.cocoapods.org/using/getting-started.html#getting-started) ，如果暂时不方便支持也可以手动添加我们的framework和其他第三方库，详见 Home -> 2.2.3 直接/手动集成Framework。
 
-```
-① Podfile 中添加 `use_frameworks!` 会使pods生成的静态库由.a方式变成.framework，所以在导入库头文件时也可能需要改变下，使用`#import <xxxxxx/xxxxxxx.h>` 这个方式导入pods库头文件，如 `#import <PLVLiveAPI/PLVLiveAPI.h>`
+2. `pod install` 出错
 
-② 如果其他原因不想使用 `use_frameworks!` ，则可以手动下载 PolyvSocketAPI 库，具体下载及配置参看Wiki首页 -> 集成与配置 -> 手动集成Framework
-```
+   如果报错提示信息是某个库版本未找到，可以尝试 `pod update` 命令（会先更新本地的 pod 库）。
 
-3. 编译出错：编译错误信息和IJKMediaFramework相关
+3. `pod install` 或  `pod update`  卡主不动
 
-```
-手动导入该库时，同时检查是否添加所需系统依赖库
-```
+   可能是某个第三方库比较大，从 Github 上下载较慢导致，可以尝试切换不同的网络重试，有代理可以使用代理。
 
-4. 运行出错：手动导入 Framework 库出现  "Image not found" 问题
+4. Podfile 中添加 `use_frameworks!` 编译出错：之前的库找不到头文件
 
-  检查 SocketIO.framework 及 Starscream.framework 是否配置正确（使用Pods方式不会出现此问题），clean下工程后重新编译。
+   Podfile 默认执行`pod install` 后生成的静态库为由.a文件，添加添加 `use_frameworks!`  后生成的静态库为 .framework 文件。一般 Framework 使用`#import <xxxxxx/xxxxxxx.h>` 这个方式导入库头文件，如 `#import <PLVLiveAPI/PLVLiveAPI.h>`。
 
+5. Podfile 添加 `use_frameworks!`  后编译错误
 
-5. 编译或运行出错，出错内容含有 "Starscream" 或 “SocketIO” 字符串
+   项目中引用的其他第三方库可能不支持 pods 使用`use_frameworks!`，可以改变第三方库或手动移除 `use_frameworks!`然后手动添加 PolyvSocketAPI 及其依赖库。操作如下：
 
-```
-建议使用 pods 方式引用 PolyvSocketAPI.framework。如手动配置尽量保证Xcode 在9.0之上，支持 Swift4.0
-```
+   podfile 中移除 pod 'PolyvLiveAPI' , 然后手动[下载](https://github.com/polyv/PolyvSocketAPI/blob/master/README.md)，参考 Home -> 2.2.3 直接/手动集成Framework -> PLVSocketAPI.framework 部分。
 
-6. libcrypto 库冲突问题
+## 2. 编译/运行常见错误
 
-使用其他第三方SDK如支付宝支付后和保利威视SDK产生了冲突，可以使用以下方案解决
+1. 编译错误信息和 IJKMediaFramework 相关
 
-​   ![q_001](https://github.com/easefun/polyv-ios-liveplayer/wiki/images/q_001.png)
+   手动导入该库时，同时检查是否添加所需系统依赖库
 
-解决方案
+2. 编译或运行出错，内容包含有 "Starscream" 或 “SocketIO” 相关字符串
 
-   ![a_001](https://github.com/easefun/polyv-ios-liveplayer/wiki/images/a_001.png)
+   建议使用 pods 方式引用 PolyvSocketAPI.framework，如手动配置保证 Xcode 为9.0版本及以上，支持 Swift4.0。
+
+3. 运行出错：手动导入 Framework 库出现  "Image not found" 问题
+
+   检查 SocketIO.framework 及 Starscream.framework 是否配置正确（使用Pods方式一般不会出现此问题），clean下工程后重新编译。
+
+## 3. 库冲突问题
+
+1. libcrypto 库冲突，和阿里相关SDK冲突，如支付宝SDK
+
+​ ![q_001](https://github.com/easefun/polyv-ios-liveplayer/wiki/images/q_001.png)
+
+​    参考以下方案
 
 ```
 即在Other Linker Flags 中添加 `-force_load`
@@ -47,3 +52,17 @@
 // 拖 IJKMediaFramework.framework 进框里面，然后手动添加  /IJKMediaFramework 这个路径
 如："$(SRCROOT)/Frameworks/IJKMediaFramework.framework/IJKMediaFramework"
 ```
+
+​     ![a_001](https://github.com/easefun/polyv-ios-liveplayer/wiki/images/a_001.png)
+
+2. IJKMediaFramework 库冲突
+
+   项目中包含多个 IJKMediaFramework.framework，手动删除其中一个。
+
+   **如果使用到了保利威的点播SDK，请勿删除 PolyvIJKPlayer 文件下的 IJKMediaFramework.framework 库，会造成点播视频无法播放问题。**
+
+## 4. 其他
+
+1. 我们的项目demo是Swift版本，是否支持
+
+   暂未提供 Swift 版本 demo
