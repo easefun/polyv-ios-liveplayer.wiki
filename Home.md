@@ -9,6 +9,7 @@ livePlayerSDK ~ 2.4.0
 PolyvIJKPlayer ~ 0.1.2
 PolyvLiveAPI ~ 0.4.1
 PolyvSocketAPI ~ 0.4.1
+AgoraRtcEngine_iOS ~ 2.0.0
 ```
 
 ### 1.2 主要功能点
@@ -159,14 +160,16 @@ end
 
 ​	手动集成  Framework 需要参考版本信息下载相关库，然后手动添加至工程项目中，相关下载可参考 2.3 依赖库信息。
 
-- PLVSocketAPI.framework 
+- [PolyvLiveAPI](https://github.com/polyv/PolyvLiveAPI)
+
+- [PLVSocketAPI.framework](https://github.com/polyv/PolyvSocketAPI)
 
   **有两个 Swift 依赖库：SocketIO.framework、Starscream.framework，该依赖库可以直接使用 pods 添加：` pod 'Socket.IO-Client-Swift'`，手动添加需要以下配置：**
 
   - 将 SocketIO.framework 、Starscream.framework 库添加至项目的 `Embeded Binaries` 中
   - 设置 `Build Settings` -> `Always Embed Swift Standard Libraries` 为 `YES`
 
-- IJKMediaFramework.framework 
+- [IJKMediaFramework.framework](https://github.com/polyv/polyv-ijkplayer-framework)
 
   需要导入以下依赖库
 
@@ -189,6 +192,10 @@ end
  #         libstdc++.tbd
 ```
 
+- AgoraRtcEngine_iOS
+
+  [AgoraRtcEngine_iOS-2.0.2](http://download.agora.io/sdk/release/AgoraRtcEngine_iOS-2.0.2.zip)
+
 完成以上操作后可以真机和虚拟机下分别编译检查是否通过
 
 ### 2.3 依赖库信息
@@ -196,7 +203,7 @@ end
 |  Framework   |                      IJKMediaFramework                       |                          PLVLiveAPI                          |                         PLVSocketAPI                         |
 | :----------: | :----------------------------------------------------------: | :----------------------------------------------------------: | :----------------------------------------------------------: |
 |     功能     |                       直播/点播播放器                        |                         直播相关接口                         |                      Socket.IO 相关接口                      |
-|  CocoaPods   |                    `pod 'PolyvIJKPlayer'`                    |                     `pod 'PolyvLiveAPI`                      |                    `pod 'PolyvSocketAPI'`                    |
+|  CocoaPods   |                     pod 'PolyvIJKPlayer'                     |                      pod 'PolyvLiveAPI                       |                     pod 'PolyvSocketAPI'                     |
 |     文档     | [Readme](https://github.com/polyv/polyv-ijkplayer-framework/blob/master/README.md) | [Readme](https://github.com/polyv/PolyvLiveAPI/blob/master/README.md) | [Readme](https://github.com/polyv/PolyvSocketAPI/blob/master/README.md) |
 |   发布版本   | [Release](https://github.com/polyv/polyv-ijkplayer-framework/releases) |  [Release](https://github.com/polyv/PolyvLiveAPI/releases)   | [Release](https://github.com/polyv/PolyvSocketAPI/releases)  |
 | 第三方依赖库 |                              无                              |                              无                              |           SocketIO.framework、Starscream.framework           |
@@ -293,7 +300,3 @@ ijkplayer，或在控制台过滤关键字：version
 ### 4.3 开启/关闭视频硬解码
 
 ​	硬解码需要最低 iOS8.0 系统支持，默认在 `PLVLivePlayerController.m` 中初始化开启设备的硬解码，如不使用可以关闭（不建议，占用较多的cpu资源）
-
-### 4.4 Socket.IO 库的使用  
-
-​	v2.1.1 版本及以下参考：[Socket.IO 库的使用](https://github.com/easefun/polyv-ios-liveplayer/wiki/socket.io)
