@@ -5,6 +5,8 @@
 1. 项目工程未使用 CocoaPods，如何集成？
 
    使用 CocoaPods 管理第三方库十分方便而且利于今后的依赖库版本升级，十分建议大家的项目支持 CocoaPods，安装及使用详见 [CocoaPods guides](https://guides.cocoapods.org/using/getting-started.html#getting-started) ，如果暂时不方便支持也可以手动添加我们的framework和其他第三方库，详见 Home -> 2.2.3 直接/手动集成Framework。
+    
+    参考项目代码：[v2.3.0 withoutPods](http://repo.polyv.net/ios/download/livesdk-demo/liveplayer-withoutPods_2.3.0+180320.zip) 开发/编译环境：Xcode 9.2
 
 2. `pod install` 出错
 
@@ -23,6 +25,8 @@
    项目中引用的其他第三方库可能不支持 pods 使用`use_frameworks!`，可以改变第三方库或手动移除 `use_frameworks!`然后手动添加 PolyvSocketAPI 及其依赖库。操作如下：
 
    podfile 中移除 pod 'PolyvLiveAPI' , 然后手动[下载](https://github.com/polyv/PolyvSocketAPI/blob/master/README.md)，参考 Home -> 2.2.3 直接/手动集成Framework -> PLVSocketAPI.framework 部分。
+    
+    参考项目代码：[v2.4.0 not_full_pods](http://repo.polyv.net/ios/download/livesdk-demo/not_full_pod_PolyvLiveSDKDemo_2.4.0+180717.zip) 开发/编译环境：Xcode 9.2
 
 ## 2. 编译/运行常见错误
 
