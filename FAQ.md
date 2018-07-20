@@ -5,7 +5,7 @@
 1. 项目工程未使用 CocoaPods，如何集成？
 
    使用 CocoaPods 管理第三方库十分方便而且利于今后的依赖库版本升级，十分建议大家的项目支持 CocoaPods，安装及使用详见 [CocoaPods guides](https://guides.cocoapods.org/using/getting-started.html#getting-started) ，如果暂时不方便支持也可以手动添加我们的framework和其他第三方库，详见 Home -> 2.2.3 直接/手动集成Framework。
-    
+   
     参考项目代码：[v2.3.0 withoutPods](http://repo.polyv.net/ios/download/livesdk-demo/liveplayer-withoutPods_2.3.0+180320.zip) 开发/编译环境：Xcode 9.2
 
 2. `pod install` 出错
@@ -24,8 +24,8 @@
 
    项目中引用的其他第三方库可能不支持 pods 使用`use_frameworks!`，可以改变第三方库或手动移除 `use_frameworks!`然后手动添加 PolyvSocketAPI 及其依赖库。操作如下：
 
-   podfile 中移除 pod 'PolyvLiveAPI' , 然后手动[下载](https://github.com/polyv/PolyvSocketAPI/blob/master/README.md)，参考 Home -> 2.2.3 直接/手动集成Framework -> PLVSocketAPI.framework 部分。
-    
+   podfile 中移除 pod 'PolyvSocketAPI' , 然后手动[下载](https://github.com/polyv/PolyvSocketAPI/blob/master/README.md)，参考 Home -> 2.2.3 直接/手动集成Framework -> PLVSocketAPI.framework 部分。
+   
     参考项目代码：[v2.4.0 not_full_pods](http://repo.polyv.net/ios/download/livesdk-demo/not_full_pod_PolyvLiveSDKDemo_2.4.0+180717.zip) 开发/编译环境：Xcode 9.2
 
 ## 2. 编译/运行常见错误
@@ -34,13 +34,31 @@
 
    手动导入该库时，同时检查是否添加所需系统依赖库
 
-2. 编译或运行出错，内容包含有 "Starscream" 或 “SocketIO” 相关字符串
+2.  手动导入 SocketIO、Starscream 库，编译或运行错误，包含 "Starscream" 或 “SocketIO” 相关字符串
 
-   建议使用 pods 方式引用 PolyvSocketAPI.framework，如手动配置保证 Xcode 为9.0版本及以上，支持 Swift4.0。
+   如常见以下信息：
 
-3. 运行出错：手动导入 Framework 库出现  "Image not found" 问题
+   ```
+   dyld: Library not loaded: @rpath/libswiftCore.dylib
+     Referenced from:.../Containers/Bundle/Application/F9246A0D-D32F-46ED-BC96-FB55DB2DC471/PolyvLiveSDKDemo.app/Frameworks/SocketIO.framework/SocketIO
+     Reason: image not found：
+   ```
 
-   检查 SocketIO.framework 及 Starscream.framework 是否配置正确（使用Pods方式一般不会出现此问题），clean下工程后重新编译。
+   - 未正确添加 Swift framework
+
+     将 SocketIO.framework 、Starscream.framework 库添加至项目的 `Embeded Binaries`中
+
+   - 未配置正确编译参数
+
+     设置 `Build Settings` -> `Always Embed Swift Standard Libraries` 为 `YES
+
+   - 版本问题
+
+     如 Xcode 9.2 打的 SocketIO.framework 为 Swift 4.0.3 版本，Xcode 9.4.1 版本打的 SocketIO.framework 为 Swift 4.1.2 版本，而这两个版本的库互不兼容，需要使用对应的版本库。
+
+   - 如果以上都正确，请尝试 clean 工程后重新编译。或者大家直接去下载[Socket.IO 源码](https://github.com/socketio/socket.io-client-swift/releases)(包含项目)，找到对应版本，手动在自己编译器上进行编译调试。
+
+   基于大家手动集成 Socket.IO 库时常会遇到问题，所以还是建议大家尽可能使用方式 pods 集成。
 
 ## 3. 库冲突问题
 
