@@ -260,12 +260,81 @@ end
 [PLVLiveConfig setViewLogParam:@"test id" param2:@"test nick" param4:nil param5:nil];
 ```
 
-### 3.3 设置聊天室昵称、头像
+### 3.3 聊天室
 
-​	参考 LivePlayerViewController 类文件，PLVSocketObject  的初始化登录对象接口方法
+#### 3.3.1 初始化 socket 
+
+- 请求连麦授权接口
+- 初始化 socket 及 连接 -connect
 
 ```objective-c
-[PLVSocketObject socketObjectForLoginEventWithRoomId:self.channelId nickName:nil avatar:nil userType:PLVSocketObjectUserTypeStudent]
+@property (nonatomic, strong) PLVSocketIO *socketIO;
+
+- (void)initSocketIO {
+    __weak typeof(self)weakSelf = self;
+    // 获取连接授权 token
+    [PLVLiveAPI requestAuthorizationForLinkingSocketWithChannelId:self.channelId Appld:[PLVLiveConfig sharedInstance].appId appSecret:[PLVLiveConfig sharedInstance].appSecret success:^(NSDictionary *responseDict) {
+        // 1.初始化 socketIO 连接对象
+        weakSelf.socketIO = [[PLVSocketIO alloc] initSocketIOWithConnectToken:responseDict[@"chat_token"] enableLog:NO];
+        weakSelf.socketIO.delegate = weakSelf;
+        [weakSelf.socketIO connect];
+        
+        // 2.初始化一个socket登录对象，或在 socketIO:didConnectWithInfo: 连接成回调中
+        
+        // 3.数据存储
+        PLVLiveManager *manager = [PLVLiveManager sharedLiveManager];
+        manager.linkMicParams = responseDict;
+    } failure:^(PLVLiveErrorCode errorCode, NSString *description) {
+        [PLVUtils showHUDWithTitle:@"聊天室连接失败！" detail:[NSString stringWithFormat:@"错误码:%ld, 信息:%@",errorCode,description] view:self.view];
+    }];
+}
+```
+
+#### 3.3.2 登录/配置昵称和头像
+
+在连接成功的回调方法中进行登录操作
+
+```
+#pragma mark - <PLVSocketIODelegate>
+/// 连接成功
+- (void)socketIO:(PLVSocketIO *)socketIO didConnectWithInfo:(NSString *)info {
+    NSLog(@"%@--%@",NSStringFromSelector(_cmd),info);
+    // 初始化一个 socket 登录对象，配置昵称和头像
+    PLVSocketObject *login = [PLVSocketObject socketObjectForLoginEventWithRoomId:self.channelId nickName:self.nickName avatar:self.avatar userType:PLVSocketObjectUserTypeStudent];
+	// 登录聊天室
+	[socketIO emitMessageWithSocketObject:login];
+	// 存储，login 可作为发送其他消息的一个初始化参数
+	[PLVLiveManager sharedLiveManager].login = login;
+}
+```
+
+#### 3.3.3 回调事件
+
+其他回调事件参看 PLVSocketIODelegate 
+
+```
+/** SocketIO 收到聊天室消息*/
+- (void)socketIO:(PLVSocketIO *)socketIO didReceiveChatMessage:(PLVSocketChatRoomObject *)chatObject;
+
+/** SocketIO 收到连麦消息*/
+- (void)socketIO:(PLVSocketIO *)socketIO didReceiveLinkMicMessage:(PLVSocketLinkMicObject *)linkMicObject;
+
+/** SocketIO 收到云课堂消息*/
+- (void)socketIO:(PLVSocketIO *)socketIO didReceivePPTMessage:(PLVSocketPPTObject *)pptObject;
+
+/** SocketIO 收到互动课堂消息*/
+- (void)socketIO:(PLVSocketIO *)socketIO didReceiveClassMessage:(PLVSocketClassObject *)classObject;
+
+/** SocketIO 和服务器失去连接*/
+- (void)socketIO:(PLVSocketIO *)socketIO didDisconnectWithInfo:(NSString *)info;
+/** SocketIO 连接服务器出错*/
+- (void)socketIO:(PLVSocketIO *)socketIO connectOnErrorWithInfo:(NSString *)info;
+/** SocketIO 重新连接服务器*/
+- (void)socketIO:(PLVSocketIO *)socketIO reconnectWithInfo:(NSString *)info;
+
+/** 本地出错信息回调*/
+- (void)socketIO:(PLVSocketIO *)socketIO localError:(NSString *)description;
+
 ```
 
 *其他示例代码待补充，可参考 demo中 `LivePlayerViewController` 实现文件。*
