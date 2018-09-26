@@ -5,10 +5,10 @@
 ### 1.1 版本信息
 
 ```
-livePlayerSDK ~ 2.4.0
-PolyvIJKPlayer ~ 0.1.2
-PolyvLiveAPI ~ 0.4.1
-PolyvSocketAPI ~ 0.4.1
+livePlayerSDK ~ 2.5.2
+PolyvIJKPlayer ~ 0.3.0
+PolyvLiveAPI ~ 0.6.0
+PolyvSocketAPI ~ 0.5.0
 AgoraRtcEngine_iOS ~ 2.0.0
 ```
 
@@ -33,7 +33,7 @@ AgoraRtcEngine_iOS ~ 2.0.0
 ├── PolyvLiveSDKDemo
 │   ├── AppDelegate.h
 │   ├── AppDelegate.m 
-│   ├── Library 库资源
+│   ├── Library
 │   ├── Modules
 │   │   ├── Login 登录页
 │   │   │   ├── LoginViewController.h
@@ -43,8 +43,9 @@ AgoraRtcEngine_iOS ~ 2.0.0
 │   │   │   ├── PLVLivePlayerController.m
 │   │   │   ├── PLVLivePlayerControllerSkin.h
 │   │   │   ├── PLVLivePlayerControllerSkin.m
-│   │   │   └── PLVLivePlayerSkin.bundle
+│   │   │   └── PLVLivePlayerSkin.bundle 播放器资源
 │   │   └── Watch 观看页
+│   │       ├── Resources 观看页相关图片资源
 │   │       ├── Chatroom 聊天室相关(互动聊天、咨询提问)
 │   │       │   ├── PLVChatroomController.h
 │   │       │   └── PLVChatroomController.m
@@ -56,7 +57,7 @@ AgoraRtcEngine_iOS ~ 2.0.0
 │   │       │   └── Views
 │   │       ├── PLVLiveManager 业务逻辑处理
 │   ├── Supporting\ Files
-│   │   ├── Assets.xcassets (demo资源文件，包含在线列表、连麦部分资源)
+│   │   ├── Assets.xcassets (demo资源文件)
 │   │   ├── Info.plist
 │   └── Utils (工具类)
 │       ├── FTPageController
@@ -132,9 +133,9 @@ target 'PolyvLiveSDKDemo' do
   pod 'MBProgressHUD', '~> 1.1.0'
   pod 'SDWebImage', '~> 4.4.0'
 
-  pod 'PolyvLiveAPI', '~> 0.4.1'      # Polyv live api
-  pod 'PolyvSocketAPI', '~> 0.4.1'    # Polyv socket.io api
-  pod 'PolyvIJKPlayer', '~> 0.1.0'    # Polyv ijkPlayer
+  pod 'PolyvLiveAPI', '~> 0.6.0'      # Polyv live api
+  pod 'PolyvSocketAPI', '~> 0.5.0'    # Polyv socket.io api
+  pod 'PolyvIJKPlayer', '~> 0.3.0'    # Polyv ijkPlayer
   pod 'AgoraRtcEngine_iOS', '~>2.0.0' # Agora rtc engine
 end
 ```
@@ -189,7 +190,7 @@ end
  #         QuartzCore.framework
  #         UIKit.framework
  #         VideoToolbox.framework
- #         libstdc++.tbd
+ #         libstdc++.tbd (iOS 12 不再支持此库，替换为 libc++ )
 ```
 
 - AgoraRtcEngine_iOS
@@ -233,10 +234,8 @@ end
 ​	参看 LivePlayerViewController
 
 ```objective-c
-- (void)initPlayer {
-    self.livePlayer = [[PLVLivePlayerController alloc] initWithChannel:self.channel displayView:self.displayView];
-    [self configCallBackBlock];
-    [self configObservers];
+- (void)loadPlayer {
+    self.livePlayer = [self initializeLivePlayer];
     
     __weak typeof(self)weakSelf = self;
     [PLVLiveAPI getStreamStatusWithChannelId:self.channelId stream:self.stream completion:^(PLVLiveStreamState streamState, NSString *mode) {
@@ -248,6 +247,25 @@ end
     } failure:^(PLVLiveErrorCode errorCode, NSString *description) {
         [weakSelf.livePlayer play];
     }];
+    
+    // 注册播放器通知
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(livePlayerReconnectNotification:) name:PLVLivePlayerReconnectNotification object:nil];
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(livePlayerWillChangeToFullScreenNotification) name:PLVLivePlayerWillChangeToFullScreenNotification object:nil];
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(livePlayerWillExitFullScreenNotification) name:PLVLivePlayerWillExitFullScreenNotification object:nil];
+}
+
+- (PLVLivePlayerController *)initializeLivePlayer {
+    if (_livePlayer) {
+        [_livePlayer clearPlayer];
+        _livePlayer = nil ;
+    }
+    _livePlayer = [[PLVLivePlayerController alloc] initWithChannel:self.channel displayView:self.displayView];
+    //[IJKFFMoviePlayerController setLogLevel:k_IJK_LOG_INFO];    // 日志等级
+    [self configCallBackBlock];
+    
+    [_livePlayer insertDanmuView:self.danmuLayer]; // 添加弹幕层
+    
+    return _livePlayer;
 }
 ```
 
@@ -279,7 +297,7 @@ end
         weakSelf.socketIO.delegate = weakSelf;
         [weakSelf.socketIO connect];
         
-        // 2.初始化一个socket登录对象，或在 socketIO:didConnectWithInfo: 连接成回调中
+        // 2.初始化一个socket登录对象，或在 socketIO:didConnectWithInfo: 回调中配置
         
         // 3.数据存储
         PLVLiveManager *manager = [PLVLiveManager sharedLiveManager];
@@ -313,17 +331,29 @@ end
 其他回调事件参看 PLVSocketIODelegate 
 
 ```
-/** SocketIO 收到聊天室消息*/
-- (void)socketIO:(PLVSocketIO *)socketIO didReceiveChatMessage:(PLVSocketChatRoomObject *)chatObject;
+@required
+/** SocketIO 连接服务器成功*/
+- (void)socketIO:(PLVSocketIO *)socketIO didConnectWithInfo:(NSString *)info;
 
+@optional
+/** SocketIO 用户状态改变*/
+- (void)socketIO:(PLVSocketIO *)socketIO didUserStateChange:(PLVSocketUserState)userState;
+
+/** SocketIO 收到聊天室（公聊）消息*/
+- (void)socketIO:(PLVSocketIO *)socketIO didReceivePublicChatMessage:(PLVSocketChatRoomObject *)chatObject;
+/** SocketIO 收到聊天室（私聊）消息*/
+- (void)socketIO:(PLVSocketIO *)socketIO didReceivePrivateChatMessage:(PLVSocketChatRoomObject *)chatObject;
 /** SocketIO 收到连麦消息*/
 - (void)socketIO:(PLVSocketIO *)socketIO didReceiveLinkMicMessage:(PLVSocketLinkMicObject *)linkMicObject;
-
 /** SocketIO 收到云课堂消息*/
 - (void)socketIO:(PLVSocketIO *)socketIO didReceivePPTMessage:(PLVSocketPPTObject *)pptObject;
-
 /** SocketIO 收到互动课堂消息*/
 - (void)socketIO:(PLVSocketIO *)socketIO didReceiveClassMessage:(PLVSocketClassObject *)classObject;
+
+/** SocketIO 收到答题卡问题信息*/
+- (void)socketIO:(PLVSocketIO *)socketIO didReceiveQuestionContent:(NSString *)json;
+/** SocketIO 收到答题卡答案信息*/
+- (void)socketIO:(PLVSocketIO *)socketIO didReceiveQuestionResult:(NSString *)json;
 
 /** SocketIO 和服务器失去连接*/
 - (void)socketIO:(PLVSocketIO *)socketIO didDisconnectWithInfo:(NSString *)info;
@@ -335,7 +365,27 @@ end
 /** 本地出错信息回调*/
 - (void)socketIO:(PLVSocketIO *)socketIO localError:(NSString *)description;
 
+#pragma mark Deprecated
+/** SocketIO 收到聊天室消息*/
+- (void)socketIO:(PLVSocketIO *)socketIO didReceiveChatMessage:(PLVSocketChatRoomObject *)chatObject;
+
 ```
+
+#### 3.3.4 获取聊天室在线人数
+
+1. 通过 PLVLiveManager 单例的 `onlineCount` 属性获取（需要已连接聊天室，实时）
+
+   ```
+   /// 聊天室在线人数（实时）
+   @property (nonatomic, readonly) NSUInteger onlineCount;
+   ```
+
+2. 通过在线列表 PLVOnlineListController 实例对象的 `onlineCount`属性获取（不需要连接聊天室，更新频率较慢）
+
+   ```
+   /// 聊天室在线人数（定时刷新，15s）
+   @property (nonatomic, readonly) NSUInteger onlineCount;
+   ```
 
 *其他示例代码待补充，可参考 demo中 `LivePlayerViewController` 实现文件。*
 
