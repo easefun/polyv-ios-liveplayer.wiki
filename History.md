@@ -1,5 +1,54 @@
 # 版本历史
 
+## polyv-ios-liveplayer v2.3.0
+### 更新须知
+此次直播SDK升级主要为播放器部分，不影响聊天室和在线列表模块，部分接口不提供向下兼容。更多说明可参考 [Wiki 文档](https://github.com/easefun/polyv-ios-liveplayer/wiki)。
+
+### 新增
+- 新增暖场视频/图片播放逻辑
+- 新增自定义后台统计参数设置
+
+### 更新
+- PolyvIJKPlayer 播放器库升级至0.1.0
+- **PolyvLiveAPI 直播接口库升级至0.3.0， 提供更多直播相关接口（基本不兼容0.1版本接口）**
+
+### 问题/优化
+- 多处细节优化；已知问题修复
+
+Pods库版本：
+```ruby
+platform :ios, "8.0"
+use_frameworks!
+
+target 'IJKLivePlayer' do
+  pod 'PolyvIJKPlayer', '~> 0.1.0'    # Polyv ijkPlayer.
+  pod 'PolyvLiveAPI', '~> 0.3.0'      # Polyv live api.
+  pod 'PolyvSocketAPI', '~> 0.3.0'    # Polyv socket.io api.
+end
+```
+
+#### My Build Environment
+    macOS 10.13.2
+    Xcode 9.2
+
+#### 完整可运行代码
+  Pods项目：[v2.3.0](http://repo.polyv.net/ios/download/livesdk-demo/liveplayer_2.3.0+180320.zip)
+  非Pods项目：[v2.3.0 withoutPods](http://repo.polyv.net/ios/download/livesdk-demo/liveplayer-withoutPods_2.3.0+180320.zip)
+手机安装：[蒲公英地址](https://www.pgyer.com/Cibx)
+
+## polyv-ios-liveplayer v2.2.1
+
+### 问题修复
+- 修复使用中文键盘时自动补正功能导致输入框位置错误的问题
+- 修复在iPhone 5s iOS 11下，进入观看页当前显示表情键盘时退出可能存在的问题
+
+### 更新
+- 第三方依赖库 MBProgressHUD 更新至 1.1.0 版本
+
+**可直接运行代码下载**
+
+Pods：[v2.2.1](http://repo.polyv.net/ios/download/livesdk-demo/polyv-ios-liveplayer_2.2.1+180308.zip)
+
 ## [polyv-ios-liveplayer v2.2.0-beta2](https://github.com/easefun/polyv-ios-liveplayer/releases/tag/v2.2.0-beta2)
 
 ### 新增
