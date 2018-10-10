@@ -36,13 +36,13 @@
 
 2.  手动导入 SocketIO、Starscream 库，编译或运行错误，包含 "Starscream" 或 “SocketIO” 相关字符串
 
-   如常见以下信息：
+    如常见以下信息：
 
-   ```
-   dyld: Library not loaded: @rpath/libswiftCore.dylib
+    ```
+     dyld: Library not loaded: @rpath/libswiftCore.dylib
      Referenced from:.../Containers/Bundle/Application/F9246A0D-D32F-46ED-BC96-FB55DB2DC471/PolyvLiveSDKDemo.app/Frameworks/SocketIO.framework/SocketIO
      Reason: image not found：
-   ```
+    ```
 
    - 未正确添加 Swift framework
 
@@ -58,7 +58,14 @@
 
    - 如果以上都正确，请尝试 clean 工程后重新编译。或者大家直接去下载[Socket.IO 源码](https://github.com/socketio/socket.io-client-swift/releases)(包含项目)，找到对应版本，手动在自己编译器上进行编译调试。
 
-   基于大家手动集成 Socket.IO 库时常会遇到问题，所以还是建议大家尽可能使用方式 pods 集成。
+    基于大家手动集成 Socket.IO 库时常会遇到问题，所以还是建议大家尽可能使用方式 pods 集成。
+
+3. 使用 pod 安装 SDK 库后，编译报 “No such module 'CommonCrypto'” 错误信息
+   
+    经测试，Starscream 作者发布的 3.0.6 版本在 Xcode 9.4.1上会出错（其他版本暂未测试），执行 pod update 后基本会升级到作者的最新版本，将版本回退至 3.0.5 即可。解决方法如下：
+    - 删除 podfile.lock 文件
+    - Podfile 后添加一行命令：pod 'Starscream', '3.0.5'
+    - 重新执行 pod install 命令
 
 ## 3. 库冲突问题
 
@@ -66,14 +73,14 @@
 
 ​ ![q_001](https://github.com/easefun/polyv-ios-liveplayer/wiki/images/q_001.png)
 
-​    参考以下方案
+​     参考以下方案
 
-```
-即在Other Linker Flags 中添加 `-force_load`
-// 将支付宝中 libcrpto.a 直接拖进来框里（自动生成路径）
-// 拖 IJKMediaFramework.framework 进框里面，然后手动添加  /IJKMediaFramework 这个路径
-如："$(SRCROOT)/Frameworks/IJKMediaFramework.framework/IJKMediaFramework"
-```
+    ```
+    即在Other Linker Flags 中添加 `-force_load`
+    // 将支付宝中 libcrpto.a 直接拖进来框里（自动生成路径）
+    // 拖 IJKMediaFramework.framework 进框里面，然后手动添加  /IJKMediaFramework 这个路径
+    如："$(SRCROOT)/Frameworks/IJKMediaFramework.framework/IJKMediaFramework"
+    ```
 
 ​     ![a_001](https://github.com/easefun/polyv-ios-liveplayer/wiki/images/a_001.png)
 
