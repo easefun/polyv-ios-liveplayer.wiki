@@ -62,22 +62,23 @@
 
 2.3 使用 pod 安装 SDK 库后，编译报 “No such module 'CommonCrypto'” 错误信息
    
-    经测试，Starscream 作者发布的 3.0.6 版本在 Xcode 9.4.1上会出错（其他版本暂未测试），执行 pod update 后基本会升级到作者的最新版本，将版本回退至 3.0.5 即可。解决方法如下：
-    - 删除 podfile.lock 文件
-    - Podfile 后添加一行命令：pod 'Starscream', '3.0.5'
-    - 重新执行 pod install 命令
+   经测试，Starscream 作者发布的 3.0.6 版本在 Xcode 9.4.1上会出错（其他版本暂未测试），执行 pod update 后基本会升级到作者的最新版本，将版本回退至 3.0.5 即可。解决方法如下：
+    
+  - 删除 podfile.lock 文件
+  - Podfile 后添加一行命令：pod 'Starscream', '3.0.5'
+  - 重新执行 pod install 命令
 
-    ```ruby
-    target 'PolyvLiveSDKDemo' do
-      use_frameworks!
+  ```ruby
+  target 'PolyvLiveSDKDemo' do
+    use_frameworks!
 
-      pod 'PolyvLiveAPI', '~> 0.6.0'      # Polyv live api
-      pod 'PolyvSocketAPI', '~> 0.5.0'    # Polyv socket.io api
-      pod 'PolyvIJKPlayer', '~> 0.3.0'    # Polyv ijkPlayer
-      pod 'AgoraRtcEngine_iOS', '~>2.0.0' # Agora rtc engine
-      pod 'Starscream', '3.0.5'           # Xcode 10 以下添加
-    end
-    ```
+    pod 'PolyvLiveAPI', '~> 0.6.0'      # Polyv live api
+    pod 'PolyvSocketAPI', '~> 0.5.0'    # Polyv socket.io api
+    pod 'PolyvIJKPlayer', '~> 0.3.0'    # Polyv ijkPlayer
+    pod 'AgoraRtcEngine_iOS', '~>2.0.0' # Agora rtc engine
+    pod 'Starscream', '3.0.5'           # Xcode 10 以下添加
+   end
+  ```
 
 ## 3. 库冲突问题
 
