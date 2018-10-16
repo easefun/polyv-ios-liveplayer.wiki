@@ -67,6 +67,18 @@
     - Podfile 后添加一行命令：pod 'Starscream', '3.0.5'
     - 重新执行 pod install 命令
 
+    ```ruby
+    target 'PolyvLiveSDKDemo' do
+      use_frameworks!
+
+      pod 'PolyvLiveAPI', '~> 0.6.0'      # Polyv live api
+      pod 'PolyvSocketAPI', '~> 0.5.0'    # Polyv socket.io api
+      pod 'PolyvIJKPlayer', '~> 0.3.0'    # Polyv ijkPlayer
+      pod 'AgoraRtcEngine_iOS', '~>2.0.0' # Agora rtc engine
+      pod 'Starscream', '3.0.5'           # Xcode 10 以下添加
+    end
+    ```
+
 ## 3. 库冲突问题
 
 1. libcrypto 库冲突，和阿里相关SDK冲突，如支付宝SDK
