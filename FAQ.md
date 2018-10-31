@@ -103,8 +103,20 @@
 
    **如果使用到了保利威的点播SDK，请勿删除 PolyvIJKPlayer 文件下的 IJKMediaFramework.framework 库，会造成点播视频无法播放问题。**
 
-## 4. 其他
+## 4. 上架问题
 
-4.1 我们的项目demo是Swift版本，是否支持
+4.1 demo 中使用私有 api 上架被拒
+  
+   问题：直播 sdk-demo v2.5.4 及以下版本使用苹果私有 api，造成 App 审核被拒。违反苹果审核条款 2.5.1 中的说明，关键字：`App-Prefs:root=`
+
+   解决：更新 PLVUtils.m 文件
+   ```
+   修改 `NSURL *settingURL = URLFromPrivacySettingType(type);` 为 `NSURL *settingURL = [NSURL URLWithString:UIApplicationOpenSettingsURLString];`
+   删除 `NSURL *URLFromPrivacySettingType(PrivacySettingType type) {}` 方法
+   ```
+   
+## 5. 其他
+
+5.1 我们的项目demo是Swift版本，是否支持
 
    暂未提供 Swift 版本 demo
