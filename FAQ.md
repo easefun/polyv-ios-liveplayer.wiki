@@ -117,10 +117,11 @@
 
 ## 5. Xcode 版本升级后问题
 
-6.1 升级至 Xcode 10.1 出现编译问题
+5.1 升级至 Xcode 10.1 出现编译问题
    
-    之前的下载的 sdk-demo 项目 `pod install` 过，升级至 Xcode 10.1 之后，重新 `pod install` 后出现编译问题。
-    解决：删除项目 Pods 下的两个 Pods-***.debug.xcconfig 文件后在重新 `pod install` ，然后打开项目编译。
+   之前下载的 sdk-demo 项目 `pod install` 过，升级至 Xcode 10.1 之后，重新 `pod install` 后出现编译问题。
+   
+   解决：删除项目 Pods 下的两个 Pods-***.debug.xcconfig 文件后重新执行 `pod install`
    
 ## 6. 其他
 
