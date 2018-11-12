@@ -109,14 +109,21 @@
   
    问题：直播 sdk-demo v2.5.4 及以下版本使用苹果私有 api，造成 App 审核被拒。违反苹果审核条款 2.5.1 中的说明，关键字：`App-Prefs:root=`
 
-   解决：更新 PLVUtils.m 文件
+   解决：更新 PLVUtils.m 文件，可参考最新代码 [PLVUtils.m 文件](https://github.com/easefun/polyv-ios-liveplayer/blob/master/PolyvLiveSDKDemo/PolyvLiveSDKDemo/Utils/PLVUtils.m)
    ```
    修改 `NSURL *settingURL = URLFromPrivacySettingType(type);` 为 `NSURL *settingURL = [NSURL URLWithString:UIApplicationOpenSettingsURLString];`
    删除 `NSURL *URLFromPrivacySettingType(PrivacySettingType type) {}` 方法
    ```
-   
-## 5. 其他
 
-5.1 我们的项目demo是Swift版本，是否支持
+## 5. Xcode 版本升级后问题
+
+6.1 升级至 Xcode 10.1 出现编译问题
+   
+    之前的下载的 sdk-demo 项目 `pod install` 过，升级至 Xcode 10.1 之后，重新 `pod install` 后出现编译问题。
+    解决：删除项目 Pods 下的两个 Pods-***.debug.xcconfig 文件后在重新 `pod install` ，然后打开项目编译。
+   
+## 6. 其他
+
+6.1 我们的项目demo是Swift版本，是否支持
 
    暂未提供 Swift 版本 demo
