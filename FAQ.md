@@ -107,7 +107,9 @@
 
 4.1 demo 中使用私有 api 上架被拒
   
-   问题：直播 sdk-demo v2.5.4 及以下版本使用苹果私有 api，造成 App 审核被拒。违反苹果审核条款 2.5.1 中的说明，关键字：`App-Prefs:root=`
+   影响版本：v2.4.0 ~ v2.5.4
+
+   问题：直播 sdk-demo 中使用苹果私有 api，造成 App 审核被拒。违反苹果审核条款 2.5.1 中的说明，关键字：`App-Prefs:root=`
 
    解决：更新 PLVUtils.m 文件，可参考最新代码 [PLVUtils.m 文件](https://github.com/easefun/polyv-ios-liveplayer/blob/master/PolyvLiveSDKDemo/PolyvLiveSDKDemo/Utils/PLVUtils.m)
    ```
