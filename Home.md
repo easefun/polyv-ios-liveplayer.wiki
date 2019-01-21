@@ -163,7 +163,7 @@ end
 
 - [PolyvLiveAPI](https://github.com/polyv/PolyvLiveAPI)
 
-- [PLVSocketAPI.framework](https://github.com/polyv/PolyvSocketAPI)
+- [PLVSocketAPI](https://github.com/polyv/PolyvSocketAPI)
 
   **有两个 Swift 依赖库：SocketIO.framework、Starscream.framework，该依赖库可以直接使用 pods 添加：` pod 'Socket.IO-Client-Swift'`，手动添加需要以下配置：**
 
