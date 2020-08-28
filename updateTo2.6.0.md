@@ -1,3 +1,5 @@
+# 2.5.x 升级至 2.6.0说明
+
 主要更新代码
 
 LivePlayerViewController
